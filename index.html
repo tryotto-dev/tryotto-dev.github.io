@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OTTO for Windows</title>
+<meta name="description" content="OTTO is a free Windows app for project coordinators. Your subs, suppliers, tasks, schedules and daily logs for every site, kept on your own laptop and carried to the next job.">
+<meta name="theme-color" content="#1e2a30">
+<link rel="icon" href="otto.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OTTO for Windows">
+<meta property="og:description" content="A free Windows app for project coordinators. Your subs, suppliers, tasks, schedules and daily logs for every site, kept on your own laptop.">
+<meta property="og:url" content="https://tryotto-dev.github.io/">
+<meta property="og:image" content="https://tryotto-dev.github.io/screenshot-search-narrow.png">
+<meta property="og:image:alt" content="Search in OTTO finding Douglas Glazing and their phone number">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add(/Windows/.test(navigator.userAgent) ? "is-windows" : "not-windows");</script>
+<style>
+@font-face { font-family: "Barlow Semi Condensed"; src: url("BarlowSemiCondensed-Bold.ttf"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Barlow Semi Condensed"; src: url("BarlowSemiCondensed-SemiBold.ttf"); font-weight: 600; font-display: swap; }
+:root {
+  /* OTTO's own colours: slate bands, concrete ground, white sheets */
+  --enamel: #1e2a30; --enamel-deep: #151b1e; --enamel-line: #34474f; --enamel-raised: #2a3a42;
+  --chalk: #ffffff; --chalk-muted: #b9c6cc;
+  --galv: #eef1f2; --sheet: #ffffff; --line: #d3d9dc; --line-soft: #e3e8ea;
+  --ink: #1b2328; --muted: #52606a;
+  --link: #0065d6; --link-deep: #0054b2;
+  --action: #0065d6; --action-deep: #0054b2; --signal: #0a7dff;
+  --now: #dcebff; --focus-dark: #ffffff; --focus-light: #0a7dff;
+  --sign: "Barlow Semi Condensed", "Segoe UI", sans-serif;
+  --body: "Segoe UI", system-ui, sans-serif;
+  --mono: Consolas, "Cascadia Mono", monospace;
+  --gutter: clamp(20px, 4vw, 48px);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scrollbar-color: var(--enamel-line) var(--galv); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; font: 16px/1.55 var(--body); color: var(--ink); background: var(--galv); }
+::selection { background: var(--now); color: var(--ink); }
+p, li, figcaption, dd { text-wrap: pretty; }
+h1, h2 { text-wrap: balance; }
+a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { color: var(--link-deep); text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--focus-light); outline-offset: 3px; }
+.dark :focus-visible { outline-color: var(--focus-dark); }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); }
+.nb { white-space: nowrap; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 5; background: var(--chalk); color: var(--ink); padding: 10px 14px;
+  font-weight: 600; text-decoration: none; }
+.skip:focus { top: 12px; }
+kbd { font: 600 13px/1 var(--body); color: var(--ink); background: var(--sheet); border: 1px solid var(--line);
+  border-radius: 4px; padding: 2px 6px; }
+code { font: 14px/1.4 var(--mono); color: var(--ink); background: var(--galv); padding: 1px 5px; border-radius: 3px; overflow-wrap: anywhere; }
+
+/* ---- the hero: slate, like the app's top bar, with the sites this OTTO has been on ---- */
+.dark { background: var(--enamel); color: var(--chalk); }
+.dark a { color: var(--chalk); }
+.dark a:hover { color: #fff; }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font: 700 24px/1 var(--sign); letter-spacing: .04em; text-decoration: none; }
+.brand img { width: 30px; height: 30px; }
+header.top nav { display: flex; gap: 26px; }
+header.top nav a { color: var(--chalk-muted); text-decoration: none; font: 600 17px/1 var(--sign); letter-spacing: .02em; padding: 6px 0; }
+header.top nav a:hover { color: var(--chalk); }
+
+.hero { padding: clamp(28px, 4vw, 56px) 0 clamp(40px, 5vw, 64px); }
+/* the first screenshot sits across the hero's foot: half on slate, half on concrete */
+.hero-foot { background: linear-gradient(var(--enamel) 50%, var(--galv) 50%); }
+.lead-shot { margin-top: 0; margin-bottom: 0; }
+.lead-shot .shot { border-color: var(--enamel-line); }
+.lead-shot figcaption { margin: 14px 0 0; color: var(--muted); font-size: 16px; max-width: 72ch; }
+.lead-shot figcaption b { color: var(--ink); font-weight: 600; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 13fr); column-gap: 56px; align-items: center; }
+.hero h1 { margin: 0; font: 700 clamp(44px, 5.6vw, 76px)/1.02 var(--sign); color: var(--chalk); max-width: 13ch; letter-spacing: -.01em; }
+.lede { margin: 20px 0 0; font-size: 19px; line-height: 1.5; color: var(--chalk-muted); max-width: 44ch; }
+.lede strong { color: var(--chalk); font-weight: 600; }
+
+/* the Store button */
+.latch { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 32px; }
+.plate { display: inline-flex; align-items: center; gap: 14px; padding: 16px 28px 16px 24px; background: var(--action);
+  border: 0; border-radius: 4px; color: #fff; text-decoration: none; font: 700 24px/1.1 var(--sign); cursor: pointer;
+  transition: background-color .15s ease-out; }
+.dark .plate, .dark .plate:hover { color: #fff; }
+.plate:hover { background: var(--action-deep); }
+.dark .plate:focus-visible { outline: 3px solid var(--focus-dark); outline-offset: 4px; }
+.plate svg { width: 24px; height: 24px; flex: none; }
+.plate small { display: block; font: 400 14px/1.3 var(--body); color: #fff; margin-top: 3px; }
+.meta { margin: 0; color: var(--chalk-muted); font-size: 15px; font-variant-numeric: tabular-nums; }
+.meta b { color: var(--chalk); font-weight: 600; }
+
+/* the sites this OTTO has been on, as site stickers */
+.stickers { position: relative; height: 380px; margin: 8px 0 0; padding: 0; list-style: none; }
+.sticker { position: absolute; width: 260px; padding: 16px 18px 14px; border-radius: 10px; border: 3px solid var(--enamel);
+  background: var(--c); color: var(--ink); transform: rotate(var(--r)); left: var(--x); top: var(--y); }
+.sticker b { display: block; font: 700 40px/1 var(--sign); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.sticker span { display: block; font: 600 20px/1.2 var(--sign); margin-top: 6px; }
+.sticker small { display: block; font: 400 14px/1.2 var(--body); margin-top: 8px; }
+.sticker.current { background: var(--action); color: #fff; }
+
+/* ---- sections: concrete ground, white sheets ---- */
+section { padding: clamp(56px, 7vw, 96px) 0; }
+section h2 { margin: 0 0 12px; font: 700 clamp(34px, 3.6vw, 46px)/1.05 var(--sign); }
+.intro { margin: 0 0 clamp(32px, 4vw, 48px); color: var(--muted); font-size: 18px; max-width: 58ch; }
+h3 { font: 600 25px/1.15 var(--sign); margin: 0 0 8px; }
+.shot { margin: 0; background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; line-height: 0; }
+.shot img { width: 100%; height: auto; display: block; }
+picture { display: block; }
+
+.item { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 40px; row-gap: 18px; align-items: start;
+  padding: 32px 0; border-top: 1px solid var(--line); }
+.item:first-of-type { border-top: 0; padding-top: 0; }
+.item p { margin: 0; max-width: 44ch; }
+.item-wide { grid-template-columns: minmax(0, 1fr); }
+.item-wide .item-text { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 40px; align-items: baseline; }
+.item-wide h3 { margin: 0; }
+
+/* the list of other features */
+.packing { margin: 40px 0 0; background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; }
+.packing h3 { margin: 0; padding: 14px 20px; border-bottom: 1px solid var(--line); font-size: 21px; }
+.packing ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.packing li { display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 14px; padding: 16px 20px; border-bottom: 1px solid var(--line-soft); }
+.packing li:nth-child(odd) { border-right: 1px solid var(--line-soft); }
+.packing li:nth-last-child(-n+2) { border-bottom: 0; }
+.packing svg { width: 22px; height: 22px; color: var(--action); margin-top: 1px; }
+.packing b { display: block; font: 600 19px/1.2 var(--sign); }
+.packing span { color: var(--muted); font-size: 15px; }
+
+/* your data */
+.property { background: var(--enamel); color: var(--chalk); }
+.property h2 { color: var(--chalk); }
+.property-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 56px; align-items: center; }
+.property p { color: var(--chalk-muted); margin: 0 0 14px; max-width: 54ch; }
+.property p strong { color: var(--chalk); font-weight: 600; }
+.property .shot { border-color: var(--enamel-line); }
+.property-grid figure { margin: 0; }
+.property figcaption { margin: 10px 0 0; color: var(--chalk-muted); font-size: 14px; max-width: 70ch; }
+
+/* what's new */
+.news { background: var(--sheet); border-top: 1px solid var(--line); }
+.news-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 40px; }
+.news .released { color: var(--muted); margin: 0; }
+.news ul { margin: 0; padding-left: 20px; max-width: 66ch; }
+.news li { margin-bottom: 10px; color: var(--muted); font-size: 17px; }
+.news li strong { color: var(--ink); }
+.news li::marker { color: var(--enamel); }
+
+/* the footer: the Store button again */
+footer.dark { padding: clamp(48px, 6vw, 72px) 0 32px; }
+.close { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 40px; align-items: end; }
+.close p.big { margin: 0; font: 700 clamp(32px, 3.6vw, 46px)/1.05 var(--sign); color: var(--chalk); }
+.close .latch { margin: 0; justify-content: flex-end; }
+.fine { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin-top: 48px; padding-top: 18px;
+  border-top: 1px solid var(--enamel-line); color: var(--chalk-muted); font-size: 14px; }
+.fine a { color: var(--chalk-muted); }
+@media (pointer: coarse) {  /* fingers: the footer's small links get a taller target without moving */
+  .fine a { display: inline-block; padding: 12px 0; margin: -12px 0; }
+}
+
+/* ---- not on Windows (phone, Mac, Chromebook): a line saying OTTO is for Windows ---- */
+.not-win-only { display: none; }
+.not-windows .not-win-only { display: block; }
+.phone-hint { margin: 14px 0 0; color: var(--chalk); font-size: 16px; max-width: 44ch; }
+
+/* phones: screenshots keep a readable size and scroll sideways, like the app does */
+.swipe-hint { display: none; margin: 0; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 1099px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); row-gap: 36px; }
+  .stickers { max-width: 560px; }
+}
+/* tablets and narrow windows: the three stickers in a row under the button, not a tall pile beside nothing */
+@media (min-width: 721px) and (max-width: 1099px) {
+  .stickers { max-width: 760px; height: 190px; margin: 0; }
+  .sticker { width: 230px; }
+  .sticker:nth-child(1) { left: 0; top: 14px; }
+  .sticker:nth-child(2) { left: calc(50% - 115px); top: 0; }
+  .sticker:nth-child(3) { left: calc(100% - 236px); top: 22px; }
+}
+@media (max-width: 900px) {
+  .item, .item-wide .item-text, .property-grid, .news-grid, .close { grid-template-columns: minmax(0, 1fr); }
+  .item, .item-wide .item-text { row-gap: 14px; }
+  .property-grid { gap: 32px; }
+  .close { row-gap: 28px; }
+  .close .latch { justify-content: flex-start; }
+  .packing ul { grid-template-columns: minmax(0, 1fr); }
+  .packing li:nth-child(odd) { border-right: 0; }
+  .packing li:nth-last-child(2) { border-bottom: 1px solid var(--line-soft); }
+}
+@media (max-width: 720px) {
+  header.top nav a:not(.nav-contact) { display: none; }
+  .latch { margin-top: 26px; }
+  .stickers { height: 270px; }
+  .sticker { width: 190px; padding: 12px 14px 11px; }
+  .sticker b { font-size: 30px; } .sticker span { font-size: 16px; } .sticker small { font-size: 13px; }
+  .sticker:nth-child(2) { left: 42%; top: 50px; } .sticker:nth-child(3) { left: 6%; top: 158px; }
+    .scroller { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
+  .scroller img { width: var(--phone-w); max-width: none; }
+  /* a soft edge says there's more to the right; it goes once you reach the end */
+  .scroller.more { -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
+    mask-image: linear-gradient(to right, #000 85%, transparent); }
+  .scroller.more:focus-visible { -webkit-mask-image: none; mask-image: none; }  /* the focus ring stays whole */
+  .swipe-hint { display: block; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#download">Skip to the download</a>
+<header class="top dark" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="otto.png" alt="" width="30" height="30">OTTO</a>
+    <nav aria-label="On this page"><a href="#features">What it does</a><a href="#yours">Your data</a><a href="#new">What's new</a><a class="nav-contact" href="mailto:tryotto.dev@gmail.com">Contact</a></nav>
+  </div>
+</header>
+
+<main>
+<div class="hero dark">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Your contacts follow you to the next site.</h1>
+      <p class="lede">OTTO is a Windows app for project coordinators. The subs, suppliers and people you know, plus
+        each site's tasks, schedule and daily logs, <strong>kept on your own laptop</strong> and carried to the next job.</p>
+      <div class="latch" id="download">
+        <a class="plate" href="https://apps.microsoft.com/detail/9NQN4GSFXWPN">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l-1.2 12H5.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span>Get it from the Microsoft Store<small>Installs in one click and keeps itself up to date</small></span></a>
+        <p class="meta"><b>Version 0.8.15</b> · <span class="nb">Windows 10 and 11, 64-bit</span> · <b>Free</b></p>
+      </div>
+        <p class="phone-hint not-win-only">Not on your Windows computer? Open the Microsoft Store there and search for OTTO for Project Management.</p>
+    </div>
+    <div>
+      <ul class="stickers" role="list" aria-label="Sites">
+        <li class="sticker" style="--c: #dcebff; --r: -6deg; --x: 2%; --y: 10px"><b>23-061</b><span>Royal Oak Clinic</span><small>Finished</small></li>
+        <li class="sticker" style="--c: #ffffff; --r: 4deg; --x: 44%; --y: 70px"><b>24-118</b><span>Cedar Hill Residences</span><small>Finished</small></li>
+        <li class="sticker current" style="--c: var(--action); --r: -2deg; --x: 12%; --y: 210px"><b>25-004</b><span>Langford Library</span><small>Current site</small></li>
+      </ul>
+    </div>
+  </div>
+</div>
+<div class="hero-foot">
+  <figure class="wrap lead-shot">
+    <div class="shot scroller" data-label="Screenshot: search everything" style="--phone-w: 576px"><picture><source media="(max-width: 1099px)" srcset="screenshot-search-narrow.png" width="1280" height="428"><img src="screenshot-search.png" alt="Search everything in OTTO with “glaz” typed: the company Douglas Glazing with its phone number, Ben Okafor, their glazing foreman, and a task to chase their insurance certificate" width="1960" height="428" fetchpriority="high"></picture></div>
+    <figcaption><b>Find anyone in seconds.</b> Press <kbd>Ctrl</kbd>+<kbd>K</kbd> anywhere and start typing: people,
+      companies, sites, tasks and daily logs in one list, with the phone number right there.</figcaption>
+  </figure>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>What it does</h2>
+    <p class="intro">Everything a coordinator keeps track of, organized by site, with your directory carried from one job to the next.</p>
+
+    <div class="item item-wide">
+      <div class="item-text">
+        <h3>Keep every site on schedule</h3>
+        <p>Every task in a list or on a schedule by day or week, with subtasks under their parent. Drag a bar to
+          change its dates, and anything overdue turns red.</p>
+      </div>
+      <div class="shot scroller" data-label="Screenshot: a site's schedule" style="--phone-w: 904px"><picture><source media="(min-width: 721px) and (max-width: 1099px)" srcset="screenshot-schedule-narrow.png" width="1818" height="1038"><img src="screenshot-schedule.png" alt="A site's tasks in OTTO on the Schedule view: tasks and subtasks with bars by day, an overdue rebar delivery in red and today marked with a blue line" width="2536" height="1038" loading="lazy"></picture></div>
+      <p class="swipe-hint">Swipe the screenshots sideways to see more.</p>
+    </div>
+
+    <div class="item item-wide">
+      <div class="item-text">
+        <h3>Plan the next few weeks</h3>
+        <p>A look-ahead laid out like the paper sheet: type a code into each day or night shift, X for general
+          works, and move on with the arrow key. Issue it as a PDF, and an Excel sheet if you like, with a legend
+          that lists only the codes you used. The client's copy leaves out your internal notes.</p>
+      </div>
+      <div class="shot scroller" data-label="Screenshot: a look-ahead" style="--phone-w: 1677px"><picture><source media="(max-width: 720px)" srcset="screenshot-lookahead.png" width="3728" height="834"><img src="screenshot-lookahead-narrow.png" alt="A look-ahead in OTTO: work packages and sections with numbered activities, who they're by, and day and night shifts marked with codes like X, F, R and RT, and Christmas and Boxing Day shaded as holidays" width="2368" height="834" loading="lazy"></picture></div>
+    </div>
+
+    <div class="packing">
+      <h3>Also in OTTO</h3>
+      <ul role="list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><b>Today and Waiting on</b><span>What's due across all your sites, and what others owe you, with a date to chase them.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><b>Daily logs</b><span>Weather, crews, work done, deliveries and issues for each day, ready to paste into an email.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><b>Emails on tasks</b><span>Emails from the person a task is assigned to show up under the task, found in classic Outlook.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><b>Budget comparisons</b><span>Quotes side by side, with your own plugs for anything left out, and the lowest marked.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><b>Sub paperwork</b><span>WorkSafeBC, insurance, orientations and certificates for each company and person, with a warning before anything runs out.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><b>Import from Outlook</b><span>Drag an email from classic Outlook onto OTTO to save the people in it. Your Outlook contacts can come in too.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="property dark" id="yours">
+  <div class="wrap property-grid">
+    <div>
+      <h2>Your data stays on your computer</h2>
+      <p>OTTO doesn't need an account or an internet connection, and it never sends your data anywhere.</p>
+      <p>It backs itself up every day, and you can keep a second copy on a USB stick. To share contacts with a coworker,
+        save a share file and send it yourself.</p>
+      <p><strong>Got an .otto file from a coworker?</strong> Install OTTO, then drag the file onto its window. It's
+        added to your own data; nothing you already have is changed.</p>
+    </div>
+    <figure>
+      <div class="shot scroller" data-label="Screenshot: the Directory" style="--phone-w: 100%"><picture><source media="(max-width: 720px)" srcset="screenshot-directory-phone.png" width="786" height="418"><img src="screenshot-directory-narrow.png" alt="The OTTO directory: five companies with their phone, how many of your sites each has worked on, and insurance date; Douglas Glazing's insurance date is highlighted because it expires soon" width="1374" height="418" loading="lazy"></picture></div>
+      <figcaption>The Directory in OTTO. Douglas Glazing has been on three of your sites, and its insurance is highlighted because it runs out within 30 days. WorkSafeBC dates and each person's certificates get the same warning.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="new" class="news">
+  <div class="wrap news-grid">
+    <div>
+      <h2>What's new</h2>
+      <p class="released">Version 0.8.15, released December 18, 2026.</p>
+    </div>
+    <ul>
+<li><strong>Tasks and the look-ahead look the same:</strong> the List, the Schedule and the look-ahead share one row height, text size, column-name style and faint grid lines, with no striped rows.</li>
+<li><strong>Tasks with no dates are simply blank</strong> (no more &quot;No dates yet&quot;).</li>
+<li><strong>One Task ▾ button</strong> holds Edit, Mark done, Add subtask, Emails, Chase and the rest, like the look-ahead&#x27;s Sheet ▾, so the toolbar no longer fills up when you pick a task.</li>
+<li><strong>Look-ahead week headings</strong> just say Past, Present or Future, centred over the week; no stray line at the sheet&#x27;s right edge.</li>
+</ul>
+  </div>
+</section>
+</main>
+
+<footer class="dark">
+  <div class="wrap">
+    <div class="close">
+      <p class="big">Take your contacts to the next site.</p>
+      <div class="latch">
+        <a class="plate" href="https://apps.microsoft.com/detail/9NQN4GSFXWPN">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l-1.2 12H5.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span>Get it from the Microsoft Store<small>Version 0.8.15 · Free</small></span></a>
+      </div>
+    </div>
+    <div class="fine"><span>© 2026 OTTO</span><span>Offline. No account. Your data stays on your computer.</span><span>Questions? <a href="mailto:tryotto.dev@gmail.com">tryotto.dev@gmail.com</a></span><span>OTTO 0.8.15 for Windows · <a href="privacy.html">Privacy</a></span></div>
+  </div>
+</footer>
+<script>
+
+// Screenshots that scroll sideways (phones) become keyboard stops with a name; elsewhere they're just pictures.
+function markScrollers() {
+  document.querySelectorAll(".scroller").forEach(function (box) {
+    if (box.scrollWidth > box.clientWidth + 1) {
+      box.tabIndex = 0;
+      box.setAttribute("role", "region");
+      box.setAttribute("aria-label", box.dataset.label);
+    } else {
+      box.removeAttribute("tabindex");
+      box.removeAttribute("role");
+      box.removeAttribute("aria-label");
+    }
+    box.classList.toggle("more", box.scrollLeft + box.clientWidth < box.scrollWidth - 4);
+  });
+}
+document.querySelectorAll(".scroller").forEach(function (box) {
+  box.addEventListener("scroll", function () {
+    box.classList.toggle("more", box.scrollLeft + box.clientWidth < box.scrollWidth - 4);
+  }, { passive: true });
+});
+window.addEventListener("load", markScrollers);
+window.addEventListener("resize", markScrollers);
+
+</script>
+</body>
+</html>
