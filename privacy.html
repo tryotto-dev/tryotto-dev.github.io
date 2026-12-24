@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OTTO privacy policy</title>
+<link rel="icon" href="otto.png">
+<style>
+/* The look both pages share: build_site.py puts it into index.html and privacy.html. */
+@font-face { font-family: "Barlow Semi Condensed"; src: url("BarlowSemiCondensed-Bold.ttf"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Barlow Semi Condensed"; src: url("BarlowSemiCondensed-SemiBold.ttf"); font-weight: 600; font-display: swap; }
+:root {
+  /* OTTO's own colours: slate bands, concrete ground, white sheets. The same ones as sitebook/ui/theme.py (LIGHT);
+     tests/test_consistency.py checks they stay the same. */
+  --enamel: #1e2a30; --enamel-deep: #151b1e; --enamel-line: #34474f; --enamel-raised: #2a3a42;
+  --chalk: #ffffff; --chalk-muted: #b9c6cc;
+  --galv: #eef1f2; --sheet: #ffffff; --line: #d3d9dc; --line-soft: #e3e8ea;
+  --ink: #1b2328; --muted: #52606a;
+  --link: #0065d6; --link-deep: #0054b2;
+  --action: #0065d6; --action-deep: #0054b2; --signal: #0a7dff;
+  --now: #dcebff; --focus-dark: #ffffff; --focus-light: #0a7dff; --on-action: #ffffff;
+  /* corners, as in the app: controls, panels and pictures, stickers */
+  --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px;
+  --sign: "Barlow Semi Condensed", "Segoe UI", sans-serif;
+  --body: "Segoe UI", system-ui, sans-serif;
+  --mono: Consolas, "Cascadia Mono", monospace;
+  --gutter: clamp(20px, 4vw, 48px);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scrollbar-color: var(--enamel-line) var(--galv); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; font: 16px/1.55 var(--body); color: var(--ink); background: var(--galv);
+  overflow-wrap: break-word; }
+::selection { background: var(--now); color: var(--ink); }
+p, li, figcaption, dd { text-wrap: pretty; }
+h1, h2 { text-wrap: balance; }
+a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { color: var(--link-deep); text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--focus-light); outline-offset: 3px; }
+.dark :focus-visible { outline-color: var(--focus-dark); }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); }
+.nb { white-space: nowrap; }
+.skip { position: absolute; left: 12px; top: 0; transform: translateY(-110%); z-index: 5; background: var(--chalk); color: var(--ink); padding: 10px 14px;
+  font-weight: 600; text-decoration: none; }
+.skip:focus { top: 12px; transform: none; }
+kbd { font: 600 13px/1 var(--body); color: var(--ink); background: var(--sheet); border: 1px solid var(--line);
+  border-radius: var(--radius-sm); padding: 2px 6px; }
+code { font: 14px/1.4 var(--mono); color: var(--ink); background: var(--galv); padding: 1px 5px; border-radius: var(--radius-sm); overflow-wrap: anywhere; }
+
+/* the slate top bar */
+.dark { background: var(--enamel); color: var(--chalk); }
+.dark a { color: var(--chalk); }
+.dark a:hover { color: var(--on-action); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font: 700 24px/1 var(--sign); letter-spacing: .04em; text-decoration: none; }
+.brand img { width: 30px; height: 30px; }
+main { max-width: 760px; margin: 32px auto; padding: 8px 32px 24px; background: var(--sheet); border: 1px solid var(--line);
+  border-radius: var(--radius-md); }
+h1, h2 { font-family: var(--sign); font-weight: 600; }
+h1 { font-size: 34px; margin-bottom: 4px; } h2 { font-size: 22px; margin: 28px 0 4px; }
+.muted { color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="top dark"><div class="wrap"><a class="brand" href="./"><img src="otto.png" alt="" width="30" height="30">OTTO</a></div></header>
+<main>
+<h1>Privacy policy</h1>
+<p class="muted">OTTO (Optimized Tracking Tool for Operations) · Last updated December 17, 2026</p>
+
+<p>OTTO is a project-coordination app that runs on your own Windows computer. <strong>OTTO does not collect,
+send or sell any of your information.</strong> There is no OTTO account, no OTTO server, and no analytics,
+advertising or tracking of any kind.</p>
+
+<h2>What OTTO keeps, and where</h2>
+<p>Everything you enter (companies, people and their phone numbers and email addresses, sites, tasks, schedules,
+daily logs, budgets, certificates and notes) is saved in a file on your computer, in your Windows user's
+AppData folder (<code>%APPDATA%\OTTO</code>), along with OTTO's daily backups of that file. It stays there until you
+delete it. Uninstalling OTTO leaves this folder in place, so your information isn't lost by accident; you can
+delete the folder yourself.</p>
+
+<h2>Outlook and email</h2>
+<p>When you drop an email into OTTO, or open a task's emails, OTTO reads those messages from Microsoft Outlook
+on your computer to find names, phone numbers and attachments. This happens on your computer only. OTTO never
+sends email itself. When you choose to email someone, OTTO opens a new message in your own email program for
+you to review and send.</p>
+
+<h2>Files you share</h2>
+<p>OTTO can export files (share files, spreadsheets, PDFs and backups) when you ask it to. They are saved where
+you choose, and what happens to them after that is up to you.</p>
+
+<h2>Internet</h2>
+<p>OTTO works fully offline. It only opens a web page in your browser if you click a link to one.</p>
+
+
+<h2>Changes and questions</h2>
+<p>If this policy changes, the new version will be posted on this page with a new date. Questions about
+privacy can be sent to <a href="mailto:tryotto.dev@gmail.com">tryotto.dev@gmail.com</a>.</p>
+</main>
+</body>
+</html>
