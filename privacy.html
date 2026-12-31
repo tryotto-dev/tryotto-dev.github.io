@@ -65,7 +65,7 @@ h1 { font-size: 34px; margin-bottom: 4px; } h2 { font-size: 22px; margin: 28px 0
 <header class="top dark"><div class="wrap"><a class="brand" href="./"><img src="otto.png" alt="" width="30" height="30">OTTO</a></div></header>
 <main>
 <h1>Privacy policy</h1>
-<p class="muted">OTTO (Optimized Tracking Tool for Operations) · Last updated December 17, 2026</p>
+<p class="muted">OTTO (Optimized Tracking Tool for Operations) · Last updated December 30, 2026</p>
 
 <p>OTTO is a project-coordination app that runs on your own Windows computer. <strong>OTTO does not collect,
 send or sell any of your information.</strong> There is no OTTO account, no OTTO server, and no analytics,
@@ -73,20 +73,43 @@ advertising or tracking of any kind.</p>
 
 <h2>What OTTO keeps, and where</h2>
 <p>Everything you enter (companies, people and their phone numbers and email addresses, sites, tasks, schedules,
-daily logs, budgets, certificates and notes) is saved in a file on your computer, in your Windows user's
-AppData folder (<code>%APPDATA%\OTTO</code>), along with OTTO's daily backups of that file. It stays there until you
-delete it. Uninstalling OTTO leaves this folder in place, so your information isn't lost by accident; you can
-delete the folder yourself.</p>
+daily logs, meeting notes, materials and their prices, budgets, certificates and notes) is saved in a file on your computer, in a folder called
+OTTO in your Windows user folder (<code>%USERPROFILE%\OTTO</code>), along with OTTO's daily backups of that file.
+A copy installed with OTTO-Setup.exe instead of from the Microsoft Store uses <code>%APPDATA%\OTTO</code>. If you had that
+copy first, the Microsoft Store one copies its data the first time it opens, and leaves the original where it was.</p>
+
+<h2>How long it's kept, and how to delete it</h2>
+<p>Your information stays on your computer until you delete it. Uninstalling OTTO leaves the folder in place, so nothing
+is lost by accident. To delete everything for good:</p>
+<ol>
+<li>In OTTO, choose File &rarr; Open data folder, to see where it is.</li>
+<li>Choose File &rarr; Quit OTTO completely, or uninstall OTTO. Closing the window isn't enough.</li>
+<li>Delete the OTTO folder, with the backups in it, then empty the Recycle Bin. If you used both
+copies of OTTO, uninstall or quit both, and delete both folders.</li>
+<li>If you chose a folder for the second copy of your backups, or for the phone copy, delete OTTO's files there too, and any files
+you exported.</li>
+</ol>
 
 <h2>Outlook and email</h2>
-<p>When you drop an email into OTTO, or open a task's emails, OTTO reads those messages from Microsoft Outlook
-on your computer to find names, phone numbers and attachments. This happens on your computer only. OTTO never
-sends email itself. When you choose to email someone, OTTO opens a new message in your own email program for
-you to review and send.</p>
+<p>OTTO reads from the Outlook app on your computer:</p>
+<ul>
+<li><strong>When you ask it to.</strong> When you drop an email into OTTO, or look for a task's emails, it reads those
+messages to find names, phone numbers and attachments. It can also read your Outlook contacts, so you can choose which
+ones to add. If Outlook is closed, OTTO starts it to read your contacts.</li>
+<li><strong>By itself.</strong> While Home or Today is open and Outlook is already running, OTTO looks in the Inbox, its
+folders and the Archive of each account in Outlook, for emails from the people your open tasks are assigned to, so it can tell you when there's something new from them.</li>
+</ul>
+<p>An email you attach to a task is copied into OTTO's own file, and stays there until you remove it. All of this happens on
+your computer only. OTTO never sends email itself. When you choose to email someone, OTTO opens a new message in your own
+mail program for you to review and send.</p>
 
 <h2>Files you share</h2>
 <p>OTTO can export files (share files, spreadsheets, PDFs and backups) when you ask it to. They are saved where
 you choose, and what happens to them after that is up to you.</p>
+<p>The phone copy is a PDF of your tasks, contacts and look-aheads to look things up in on your phone. It is off until
+you turn it on and choose its folder; OTTO then keeps the file in that folder up to date. If the folder syncs to
+an online service such as OneDrive, that service holds the file under your account with them. Turning the phone copy off
+deletes the file from the folder.</p>
 
 <h2>Internet</h2>
 <p>OTTO works fully offline. It only opens a web page in your browser if you click a link to one.</p>
